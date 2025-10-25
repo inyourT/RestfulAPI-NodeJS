@@ -1,0 +1,19 @@
+import { ResponseError } from "../error/response-error.js";
+
+export const errorMiddleware = async (err, req, res, next) => {
+    if (!err) {
+        next();
+        return;
+    }
+
+    if (err instanceof ResponseError) {
+        res.status(err.status).json({
+            errors: err.message
+        });
+    } else {
+        console.error(err);
+        res.status(500).json({
+            errors: err.message
+        });
+    }
+};
